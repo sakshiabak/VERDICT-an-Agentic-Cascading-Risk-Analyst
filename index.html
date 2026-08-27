@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VERDICT — Agentic Cascading Risk Analyst</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M16 4L27 10V22L16 28L5 22V10L16 4Z" stroke="var(--cyan)" stroke-width="1.4" opacity="0.5"/>
+        <path d="M11 15.5L14.5 19L21.5 12" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">VERDICT</div>
+        <div class="brand-tag">Agentic Cascading Risk Analyst</div>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="pill" id="llmPill">● checking analysis engine…</span>
+      <span class="pill" id="statusPill">● Monitoring — no active event</span>
+      <span class="track-badge">Track 2 · AI Risk Manager</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: Dependency graph -->
+    <section class="panel graph-panel">
+      <div class="panel-head">
+        <h2>Dependency Graph</h2>
+        <p>Your business as a network. A shock at any node can travel along these edges.</p>
+      </div>
+      <svg id="graphSvg" viewBox="0 0 680 520" role="img" aria-label="Business dependency graph"></svg>
+      <div class="legend">
+        <div class="legend-item"><span class="dot vendor"></span>Vendor</div>
+        <div class="legend-item"><span class="dot internal"></span>Internal</div>
+        <div class="legend-item"><span class="dot customer"></span>Customer</div>
+        <div class="legend-item legend-sep"></div>
+        <div class="legend-item"><span class="dot risk-low"></span>Low exposure</div>
+        <div class="legend-item"><span class="dot risk-med"></span>Elevated</div>
+        <div class="legend-item"><span class="dot risk-high"></span>Critical</div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Controls + Log + Metrics -->
+    <section class="side">
+
+      <div class="panel control-panel">
+        <div class="panel-head">
+          <h2>Inject Risk Event</h2>
+          <p>Simulate a shock, then let VERDICT reason about it.</p>
+        </div>
+        <form id="eventForm">
+          <label>
+            Entity
+            <select id="nodeSelect"></select>
+          </label>
+          <label>
+            Event type
+            <select id="categorySelect">
+              <option value="delivery_delay">Delivery delay</option>
+              <option value="bankruptcy">Bankruptcy / insolvency</option>
+              <option value="compliance_breach">Compliance breach</option>
+              <option value="cyber_incident">Cyber incident</option>
+            </select>
+          </label>
+          <label>
+            Severity
+            <div class="seg" id="severitySeg">
+              <button type="button" class="seg-btn" data-val="low">Low</button>
+              <button type="button" class="seg-btn active" data-val="medium">Medium</button>
+              <button type="button" class="seg-btn" data-val="high">High</button>
+            </div>
+          </label>
+          <button type="submit" class="btn-primary" id="injectBtn">Run Verdict</button>
+          <button type="button" class="btn-ghost" id="resetBtn">Reset</button>
+        </form>
+      </div>
+
+      <div class="panel metrics-panel">
+        <div class="metric">
+          <div class="metric-label">Blast Radius Index</div>
+          <div class="metric-value" id="metricBlast">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Entities Exposed</div>
+          <div class="metric-value" id="metricCount">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Furthest Reach</div>
+          <div class="metric-value" id="metricHops">—</div>
+        </div>
+      </div>
+
+      <div class="panel log-panel">
+        <div class="panel-head">
+          <h2>Agent Log</h2>
+          <p>Live status, including whether Claude or the fallback engine produced the verdict.</p>
+        </div>
+        <div class="log" id="agentLog">
+          <div class="log-line muted">Idle. Select an entity and run a simulation to begin.</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <section class="panel narrative-panel" id="narrativePanel" style="display:none;">
+    <div class="panel-head">
+      <h2>VERDICT's Assessment</h2>
+      <p id="narrativeSource"></p>
+    </div>
+    <p class="narrative-text" id="narrativeText"></p>
+  </section>
+
+  <section class="panel mitigation-panel">
+    <div class="panel-head">
+      <h2>Recommended Mitigations</h2>
+      <p>Ranked by exposure. Written by VERDICT after each simulation.</p>
+    </div>
+    <div class="mitigation-list" id="mitigationList">
+      <div class="empty-state">No mitigations yet — run a simulation to generate recommendations.</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    Built for Track 2 · AI Risk Manager — VERDICT reasons about cascading exposure, it doesn't just score it.
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
